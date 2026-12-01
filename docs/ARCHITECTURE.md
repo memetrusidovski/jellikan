@@ -28,10 +28,36 @@ built-in themes are mostly values for these variables.
 - `dist/jellikan.css` — the theme.
 - `dist/jellikan-lite.css` — optional, lower blur.
 - `dist/local.css` — optional, from `local/local.css`.
+- `dist/jellikan-theme-<id>.css` — optional colour themes, made by
+  `tools/themes.mjs` from `src/themes.json`. A theme sets tokens only.
+- `dist/jellikan-theme-light.css` — optional light theme, from
+  `src/addons/light.css`.
+- `dist/fonts/` — the font files, copied from npm packages by
+  `tools/fonts.mjs`. The `@font-face` rules go at the top of `jellikan.css`.
 - `dist/jellikan-phosphor.css` — optional icon add-on, made by `tools/icons.mjs`.
 - `dist/jellikan.js` — optional script. It only sets `data-jk-*` attributes and
   `--jk-*` variables on `html`; all drawing stays in the CSS, and each feature
   has a CSS-only fallback.
+
+## Build-time changes to the vendored base
+
+`vendor/` is never edited. `tools/build.mjs` changes the vendored text as it
+reads it:
+
+- It removes the rules that load fonts from public CDNs.
+- It replaces literal white and near-black colours with the `--jk-ink-channel`
+  and `--jk-on-accent` tokens. With the default tokens the colours are the
+  same as before.
+
+## Light theme and dark islands
+
+The light theme sets tokens on `:root`. Some places draw text on a picture,
+or on a canvas that CSS cannot reach. They keep the dark tokens: these are
+the "dark islands", listed in `tools/themes.mjs`.
+
+A token such as `--jk-accent` is computed where it is declared. An island can
+therefore not change only the base numbers. The build copies all declarations
+of `tokens.css` and `bridge.css` into one rule for the islands.
 
 ## Replacing a vendored surface
 

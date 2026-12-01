@@ -1,0 +1,7 @@
+{
+  "ocean": { "label": "Ocean", "accent": [122, 170, 255], "glass": [26, 34, 52] },
+  "amethyst": { "label": "Amethyst", "accent": [190, 156, 255], "glass": [38, 30, 56] },
+  "rose": { "label": "Rose", "accent": [255, 143, 171], "glass": [52, 30, 38] },
+  "ember": { "label": "Ember", "accent": [255, 176, 102], "glass": [52, 38, 26] },
+  "forest": { "label": "Forest", "accent": [116, 222, 164], "glass": [26, 46, 38] }
+}

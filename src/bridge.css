@@ -35,4 +35,23 @@
     --jf-palette-AppBar-defaultBg: rgb(var(--jk-glass-channel) / 0.92);
     --jf-palette-AppBar-transparentBg: rgb(var(--jk-glass-channel) / 0.72);
     --jf-card-borderRadius: var(--jk-radius);
+
+    /* Text, paper and state colours. In the dark themes these are the same
+     * values as Jellyfin's Dark theme. The light theme changes them through
+     * the ink and paper tokens. */
+    --jf-palette-background-paper: var(--jk-paper);
+    --jf-palette-text-primary: rgb(var(--jk-ink-channel));
+    --jf-palette-text-secondary: rgb(var(--jk-ink-channel) / 0.7);
+    --jf-palette-text-disabled: rgb(var(--jk-ink-channel) / 0.5);
+    --jf-palette-text-icon: rgb(var(--jk-ink-channel) / 0.5);
+    --jf-palette-divider: rgb(var(--jk-ink-channel) / 0.12);
+    --jf-palette-action-active: rgb(var(--jk-ink-channel));
+    --jf-palette-action-hover: rgb(var(--jk-ink-channel) / 0.08);
+    --jf-palette-action-selected: rgb(var(--jk-ink-channel) / 0.16);
+    --jf-palette-action-disabled: rgb(var(--jk-ink-channel) / 0.3);
+    --jf-palette-action-disabledBackground: rgb(var(--jk-ink-channel) / 0.12);
+    --jf-palette-action-focus: rgb(var(--jk-ink-channel) / 0.12);
+    --jf-palette-FilledInput-bg: rgb(var(--jk-ink-channel) / 0.09);
+    --jf-palette-FilledInput-hoverBg: rgb(var(--jk-ink-channel) / 0.13);
+    --jf-palette-FilledInput-disabledBg: rgb(var(--jk-ink-channel) / 0.12);
 }

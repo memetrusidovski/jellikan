@@ -1,6 +1,6 @@
 // Guardrails for the built theme. Run with: npm test
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 
@@ -65,4 +65,39 @@ test('icon add-on covers each entry of the map one time', () => {
   const css = readFileSync(join(root, 'dist/jellikan-phosphor.css'), 'utf8');
   for (const id of Object.keys(map.mui)) assert.ok(css.includes(`[data-testid="${id}"]`), `${id} is missing`);
   for (const name of Object.keys(map.font)) assert.ok(css.includes(`.material-icons.${name}`), `${name} is missing`);
+});
+
+test('each colour theme is built and keeps text on the accent readable', () => {
+  const themes = JSON.parse(readFileSync(join(root, 'src/themes.json'), 'utf8'));
+  // Relative luminance of an sRGB colour (WCAG 2).
+  const luminance = (rgb) => rgb
+    .map((value) => value / 255)
+    .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+    .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+  // --jk-on-accent is --jk-gray-900 (#121214). Buttons draw it on the accent.
+  const onAccent = luminance([18, 18, 20]);
+  for (const [id, { accent }] of Object.entries(themes)) {
+    const css = readFileSync(join(root, `dist/jellikan-theme-${id}.css`), 'utf8');
+    assert.ok(css.includes(`--jk-accent-r:${accent[0]};`), `${id} does not set the accent`);
+    const ratio = (luminance(accent) + 0.05) / (onAccent + 0.05);
+    assert.ok(ratio >= 4.5, `${id}: contrast on the accent is ${ratio.toFixed(2)}, need 4.5`);
+  }
+});
+
+test('build loads nothing from another host', () => {
+  // Fonts are served with the theme. A public CDN would see each visitor.
+  assert.doesNotMatch(dist, /url\(\s*['"]?(https?:)?\/\//);
+  const files = [...dist.matchAll(/url\((fonts\/[^)]+)\)/g)].map((match) => match[1]);
+  assert.ok(files.length > 0, 'no font files are referenced');
+  for (const file of files) assert.ok(existsSync(join(root, 'dist', file)), `${file} is missing`);
+});
+
+test('light theme gives the dark islands the full dark token set', () => {
+  const light = readFileSync(join(root, 'dist/jellikan-theme-light.css'), 'utf8');
+  assert.match(light, /color-scheme:light/);
+  const island = light.slice(light.indexOf('#itemDetailPage'));
+  // An island that misses a derived token would mix light and dark colours.
+  for (const name of ['--jk-ink-channel', '--jk-accent', '--abyss-accent', '--jf-palette-text-primary']) {
+    assert.ok(island.includes(`${name}:`), `${name} is not set again for the islands`);
+  }
 });

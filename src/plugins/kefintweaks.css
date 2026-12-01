@@ -231,7 +231,9 @@
     }
 
     /* The star of "Top 5 Shows" uses the theme colour, not the plugin blue. */
-    .top-shows-header > .material-icons {
+    .top-shows-header,
+    .top-shows-header > .material-icons,
+    .top-show-name {
         color: var(--jk-text);
     }
 }

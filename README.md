@@ -30,6 +30,54 @@ Set tokens after the import. The full list is in `src/tokens.css`.
 
 For slow devices, also import `jellikan-lite.css`.
 
+### Colour themes
+
+The default look is neutral (Mono). To change the colour, import one theme
+file after the theme:
+
+```css
+@import url("https://YOUR-SERVER/jellikan/jellikan.css");
+@import url("https://YOUR-SERVER/jellikan/jellikan-theme-ocean.css");
+```
+
+| File | Colour |
+|---|---|
+| `jellikan-theme-ocean.css` | Blue |
+| `jellikan-theme-amethyst.css` | Purple |
+| `jellikan-theme-rose.css` | Pink |
+| `jellikan-theme-ember.css` | Orange |
+| `jellikan-theme-forest.css` | Green |
+
+A theme sets the accent and the tint of the glass. To add one, add an entry to
+`src/themes.json` and build.
+
+### Light theme
+
+Import `jellikan-theme-light.css` after the theme, in the same way as a colour
+theme. Pages that draw text on a picture stay dark: the details page, the
+video player, the Media Bar slides and the Watchlist charts. Do not combine
+the light theme with a colour theme; the colour themes are made for the dark
+look.
+
+### A colour for each user
+
+Each user can select their own colour. In **Settings → Display → Custom CSS
+code**, paste one theme import, or set the tokens directly:
+
+```css
+@import url("https://YOUR-SERVER/jellikan/jellikan-theme-rose.css");
+```
+
+```css
+:root { --jk-accent-r: 255; --jk-accent-g: 210; --jk-accent-b: 90; }
+```
+
+Jellyfin loads the user's CSS after the server's CSS, so the user's colour
+wins. Jellyfin saves this setting for each browser or app, not for the account.
+
+Keep **Settings → Display → Theme** on **Dark**. The vendored base only
+applies to Jellyfin's Dark theme.
+
 ### Phosphor icons (optional)
 
 Import `jellikan-phosphor.css` after the theme to draw
@@ -52,6 +100,11 @@ Load it with a script plugin, for example JavaScript Injector:
 ```js
 import('https://YOUR-SERVER/jellikan/jellikan.js');
 ```
+
+### Fonts
+
+The theme serves its own fonts from the `fonts/` folder next to
+`jellikan.css`, so copy that folder too. It loads nothing from another host.
 
 ## Develop
 
@@ -89,3 +142,6 @@ Personal rules for one server (for example, hidden libraries) go in
 ## License
 
 MIT. Includes Abyss, MIT, © Om Gupta.
+
+The build also copies these fonts into `dist/fonts/`: Google Sans (SIL Open
+Font License 1.1) and Material Icons Round (Apache License 2.0).

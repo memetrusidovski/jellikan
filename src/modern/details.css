@@ -167,6 +167,17 @@
     }
 }
 
+/* The Play button uses the accent, so a colour theme reaches it. The
+ * vendored base draws it white. */
+#itemDetailPage .btnPlay {
+    background: var(--jk-accent);
+    color: var(--jk-on-accent);
+}
+
+#itemDetailPage .btnPlay:hover {
+    background: rgb(var(--jk-accent-channel) / 0.88);
+}
+
 /* ── Phone layout ─────────────────────────────────────────────────────────
  *
  * Jellyfin draws the phone banner in .itemBackdrop, only when the user has

@@ -31,6 +31,10 @@
     --jk-glass-g: 42;
     --jk-glass-b: 42;
     --jk-glass-channel: var(--jk-glass-r) var(--jk-glass-g) var(--jk-glass-b);
+    --jk-paper: #202020;
+    /* Ink: the colour of text and thin lines on the background, as channels.
+     * White in the dark themes. The light theme makes it dark. */
+    --jk-ink-channel: 255 255 255;
     --jk-text: var(--jk-gray-50);
     --jk-text-muted: var(--jk-gray-300);
     --jk-border: rgb(var(--jk-accent-channel) / 0.14);

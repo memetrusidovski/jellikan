@@ -1,0 +1,42 @@
+/* Optional light theme. Import it after jellikan.css.
+ * The build adds one more rule to this file: the pages that draw text on a
+ * picture (details page, Media Bar, video player) get the dark tokens again,
+ * because dark text on a picture is hard to read. See tools/themes.mjs. */
+:root {
+    color-scheme: light;
+
+    --jk-accent-r: 24;
+    --jk-accent-g: 24;
+    --jk-accent-b: 27;
+    --jk-on-accent: var(--jk-gray-50);
+
+    --jk-bg: #f2f2f5;
+    --jk-surface: #ffffff;
+    --jk-paper: #ffffff;
+    --jk-glass-r: 255;
+    --jk-glass-g: 255;
+    --jk-glass-b: 255;
+    --jk-ink-channel: 18 18 20;
+    --jk-text: var(--jk-gray-900);
+    --jk-text-muted: #55555c;
+    --jk-danger: #c2185b;
+}
+
+/* The server logo in the top bar is a white picture. Make it dark, but not
+ * on the pages that stay dark. */
+:root:not(:has(#itemDetailPage:not(.hide), #videoOsdPage:not(.hide))) header.MuiAppBar-root .MuiButton-icon img[src*="icon-transparent"] {
+    filter: brightness(0);
+}
+
+/* Media Bar plugin: on wide screens the first home section lies on the slide
+ * picture, so its title stays light. */
+:root:is(.layout-desktop, .layout-tv):has(#slides-container) .verticalSection.section0 :is(.sectionTitle, .emby-scrollbuttons) {
+    color: var(--jk-gray-50);
+    text-shadow: 0 1px 8px rgb(0 0 0 / 0.6);
+}
+
+/* The chart cards of the KefinTweaks Watchlist stay dark (see
+ * tools/themes.mjs). Give them a solid surface, not light glass. */
+.sections.watchlist .stats-chart-card {
+    background: var(--jk-surface);
+}
