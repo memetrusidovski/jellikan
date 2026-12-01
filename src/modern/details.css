@@ -1,0 +1,267 @@
+/* Item details page (desktop and TV): the backdrop as a hero image.
+ *
+ * Jellyfin draws the item backdrop in .backdropContainer, behind the page.
+ * The Abyss base blurs and darkens it over the full window. Here it is a sharp
+ * image at the top of the page that scrolls away with the content. A gradient
+ * (the "scrim") darkens the left and bottom of the image, where the text is.
+ */
+
+:root {
+    --jk-hero-height: min(88vh, 54rem);
+    --jk-hero-height-phone: 44vh;
+    /* How far the dark side of the scrim goes before it starts to clear. */
+    --jk-hero-scrim-solid: 28%;
+    --jk-details-measure: 72ch;
+}
+
+:root:is(.layout-desktop, .layout-tv) body:has(#itemDetailPage:not(.hide)) {
+    .backdropContainer {
+        position: absolute;
+        inset: 0 0 auto;
+        width: auto;
+        height: var(--jk-hero-height);
+        overflow: hidden;
+    }
+
+    .backdropImage {
+        filter: none;
+        background-position: center 20%;
+    }
+
+    .backdropContainer::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        background:
+            linear-gradient(to top, var(--jk-bg) 0%, rgb(from var(--jk-bg) r g b / 0.7) 22%, transparent 60%),
+            linear-gradient(to right,
+                rgb(from var(--jk-bg) r g b / 0.94) 0%,
+                rgb(from var(--jk-bg) r g b / 0.82) var(--jk-hero-scrim-solid),
+                rgb(from var(--jk-bg) r g b / 0.25) 68%,
+                transparent 100%),
+            linear-gradient(to bottom, rgb(from var(--jk-bg) r g b / 0.6) 0%, transparent 18%);
+    }
+
+    /* This layer is in front of the backdrop. Keep it clear, or it hides
+     * the image. The colour below the hero comes from the html element. */
+    .backgroundContainer {
+        background: transparent;
+        opacity: 1;
+    }
+}
+
+:root:is(.layout-desktop, .layout-tv) #itemDetailPage {
+    /* The panels are clear, so the text sits on the scrim. */
+    .detailPageWrapperContainer,
+    .detailRibbon {
+        background: transparent !important;
+    }
+
+    /* Title and buttons: the buttons go to the next line when the row is
+     * narrow, and the title is never cut. */
+    .detailRibbon {
+        flex-wrap: wrap;
+        align-items: flex-end;
+        row-gap: 1rem;
+        height: auto;
+    }
+
+    .infoWrapper {
+        flex: 1 1 22rem;
+        min-width: 0;
+    }
+
+    .nameContainer .itemName {
+        white-space: normal;
+        overflow: visible;
+        text-wrap: balance;
+    }
+
+    .nameContainer .itemName:first-child {
+        font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.5rem);
+        font-weight: 700;
+        line-height: 1.12;
+        letter-spacing: -0.01em;
+        color: var(--jk-text);
+        margin-block: 0 0.35em;
+    }
+
+    .itemMiscInfo {
+        color: var(--jk-text-muted);
+        font-size: 0.95rem;
+        flex-wrap: wrap;
+        row-gap: 0.25em;
+    }
+
+    .mainDetailButtons {
+        flex: 0 0 auto;
+        margin-block: 0;
+    }
+
+    /* Body text: a readable line length and line height. */
+    .overview {
+        max-width: var(--jk-details-measure);
+        font-size: 1.05rem;
+        line-height: 1.65;
+        color: rgb(from var(--jk-text) r g b / 0.88);
+        text-wrap: pretty;
+    }
+
+    .itemTags,
+    .itemExternalLinks,
+    .itemDetailsGroup {
+        max-width: var(--jk-details-measure);
+        font-size: 0.9rem;
+        line-height: 1.6;
+        color: var(--jk-text-muted);
+    }
+}
+
+/* The image from the optional script, for an item that Jellyfin gives no
+ * backdrop (a season or an episode). It is drawn on the container, behind the
+ * images that Jellyfin adds, so a Jellyfin backdrop covers it. */
+:root:is(.layout-desktop, .layout-tv)[data-jk-backdrop] body:has(#itemDetailPage:not(.hide)) .backdropContainer {
+    background: var(--jk-item-backdrop) center 20% / cover no-repeat;
+}
+
+/* ── Sections below the hero (all layouts) ────────────────────────────────
+ * Seasons, episodes, cast, similar items: one title style and one rhythm. */
+#itemDetailPage {
+    .verticalSection {
+        margin-block: 0 2.25rem;
+    }
+
+    .verticalSection .sectionTitle {
+        font-size: 1.3rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: var(--jk-text);
+        margin-block: 0 0.75rem;
+    }
+
+    /* The first card lines up with the section title. */
+    .verticalSection .itemsContainer:not(.vertical-wrap) {
+        margin-inline-start: -0.5rem;
+    }
+
+    .verticalSection .cardText-first {
+        font-weight: 600;
+        color: var(--jk-text);
+    }
+
+    .verticalSection .cardText-secondary {
+        color: var(--jk-text-muted);
+    }
+
+    /* Label and value rows (Studios, Genres, Video, Audio). */
+    .detailsGroupItem .label,
+    .selectContainer .selectLabel {
+        color: var(--jk-text-muted);
+        font-weight: 500;
+    }
+
+    /* The icon of the Play button matches the height of its label. */
+    .mainDetailButtons .btnPlay .material-icons {
+        font-size: 1.35em;
+    }
+}
+
+/* ── Phone layout ─────────────────────────────────────────────────────────
+ *
+ * Jellyfin draws the phone banner in .itemBackdrop, only when the user has
+ * "details banner" on. The optional script supplies the image in other cases
+ * (--jk-item-backdrop). With an image, the page has a hero: image on top, then
+ * logo, title and buttons in the centre. With no image, the poster stays
+ * and the text is at its side.
+ */
+:root.layout-mobile #itemDetailPage {
+    .detailRibbon,
+    .detailPagePrimaryContainer {
+        background: transparent !important;
+    }
+
+    .nameContainer .itemName {
+        white-space: normal;
+        text-wrap: balance;
+    }
+
+    .nameContainer .itemName:first-child {
+        font-size: 1.6rem;
+        font-weight: 700;
+        line-height: 1.15;
+        color: var(--jk-text);
+    }
+
+    .itemMiscInfo {
+        color: var(--jk-text-muted);
+        font-size: 0.9rem;
+    }
+
+    .overview {
+        font-size: 1rem;
+        line-height: 1.6;
+        color: rgb(from var(--jk-text) r g b / 0.88);
+    }
+}
+
+/* The image from the script, for a banner that Jellyfin left empty. */
+:root.layout-mobile[data-jk-backdrop] #itemDetailPage .itemBackdrop:not([style*="background-image"]) {
+    background-image: var(--jk-item-backdrop);
+}
+
+:root.layout-mobile:is([data-jk-backdrop], :has(#itemDetailPage > .itemBackdrop[style*="background-image"])) #itemDetailPage {
+    .itemBackdrop {
+        height: var(--jk-hero-height-phone) !important;
+        background-size: cover;
+        background-position: center top;
+        /* One fade, at the bottom, into the page colour. */
+        -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+        mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+        -webkit-mask-composite: source-over;
+        mask-composite: add;
+    }
+
+    .detailLogo {
+        width: 64vw !important;
+        height: 14vh;
+        margin: -12vh auto 1.5vh !important;
+        background-position: center bottom;
+        background-size: contain;
+    }
+
+    /* The hero replaces the poster. */
+    .detailImageContainer {
+        display: none;
+    }
+
+    .infoWrapper {
+        padding-left: 0;
+    }
+
+    .nameContainer,
+    .itemMiscInfo {
+        justify-content: center !important;
+        text-align: center;
+    }
+
+    /* "safe" keeps the first button on screen when the row is too wide to
+     * centre; the row then wraps. */
+    .mainDetailButtons {
+        justify-content: safe center !important;
+        flex-wrap: wrap;
+        gap: 0.5rem 0.45rem;
+    }
+
+    /* Tighter buttons, so a full row of seven fits a phone. */
+    .mainDetailButtons .detailButton {
+        margin-inline: 0 !important;
+        padding-inline: 0.2rem !important;
+        min-width: 0;
+    }
+
+    .nameContainer .itemName {
+        text-align: center !important;
+        justify-content: center !important;
+    }
+}

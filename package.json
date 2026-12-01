@@ -1,0 +1,24 @@
+{
+  "name": "jellikan",
+  "version": "0.1.0",
+  "description": "A minimal dark glass theme for Jellyfin 12.4+ (Modern layout), with Jellyfin Enhanced support.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "watch": "node tools/build.mjs --watch",
+    "serve": "python3 -m http.server 8787 --directory dist",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "deploy": "npm test && bash tools/deploy.sh",
+    "shots": "bash -c 'set -a; source local/deploy.env; set +a; node tools/shots.mjs \"$@\"' --",
+    "probe": "bash -c 'set -a; source local/deploy.env; set +a; node tools/probe.mjs \"$@\"' --",
+    "icons:scan": "bash -c 'set -a; source local/deploy.env; set +a; node tools/icons-scan.mjs \"$@\"' --",
+    "shots:watchlist": "bash -c 'set -a; source local/deploy.env; set +a; node tools/watchlist-shots.mjs \"$@\"' --"
+  },
+  "devDependencies": {
+    "@phosphor-icons/core": "^2.1.1",
+    "lightningcss": "^1.33.0",
+    "playwright-core": "^1.49.1"
+  }
+}

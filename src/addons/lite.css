@@ -1,0 +1,6 @@
+/* Optional add-on for slow devices. Import it after jellikan.css.
+ * It lowers the cost of the glass effect. It does not change the design. */
+:root {
+    --jk-blur-backdrop: 12px;
+    --jk-blur-glass: 8px;
+}

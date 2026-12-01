@@ -1,0 +1,25 @@
+/* Jellikan entry file. The order below is the cascade order.
+ *
+ * This sheet has no @layer on purpose: Jellyfin's own CSS has no layers, and
+ * CSS without a layer always wins against CSS in a layer. Later rules and
+ * selector weight decide the result here.
+ */
+
+/* 1. Base: a pinned copy of Abyss (MIT). Jellikan modules replace it part by
+ *    part. See vendor/abyss/README.md. */
+@import "../vendor/abyss/abyss.css";
+
+/* 2. Jellikan tokens, then the bridge to Jellyfin's --jf-* palette. */
+@import "./tokens.css";
+@import "./bridge.css";
+
+/* 3. Jellikan modules. Each one owns one surface. */
+@import "./base.css";
+@import "./modern/appbar.css";
+@import "./modern/details.css";
+@import "./modern/search.css";
+
+/* 4. Plugins. Each file has no effect when its plugin is not installed. */
+@import "./plugins/jellyfin-enhanced.css";
+@import "./plugins/media-bar.css";
+@import "./plugins/kefintweaks.css";

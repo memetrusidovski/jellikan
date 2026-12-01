@@ -1,0 +1,30 @@
+/* Base: browser-drawn UI that applies to every page. */
+
+/* Scrollbars use the standard properties. Jellyfin sets scrollbar-color on
+ * `*`, so the value is set on the same elements here. */
+:root,
+:root * {
+    scrollbar-color: var(--jk-scrollbar-thumb) var(--jk-scrollbar-track);
+}
+
+/* Older WebKit has no scrollbar-color. The tokens apply there too. */
+@supports not (scrollbar-color: auto) {
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: var(--jk-scrollbar-thumb);
+        border-radius: var(--jk-radius-pill);
+    }
+
+    ::-webkit-scrollbar-track {
+        background: var(--jk-scrollbar-track);
+    }
+}
+
+::selection {
+    background: rgb(var(--jk-accent-channel) / 0.25);
+    color: var(--jk-accent);
+}

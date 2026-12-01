@@ -1,0 +1,167 @@
+/* Search page: the search field, the filter buttons and the results.
+ *
+ * Covers the stock search field and the "smart search" field that the
+ * KefinTweaks plugin puts in its place (filter buttons below the input).
+ */
+
+:root {
+    --jk-search-width: 44rem;
+    --jk-search-height: 3.25rem;
+    --jk-chip-height: 2.25rem;
+}
+
+#searchPage {
+    .searchFields {
+        padding-block: 1.5rem 0.5rem;
+    }
+
+    .searchFieldsInner {
+        max-width: var(--jk-search-width);
+        margin-inline: auto;
+        align-items: flex-start;
+    }
+
+    /* The field: one tall pill with the glass surface. */
+    .searchfields-txtSearch {
+        height: var(--jk-search-height);
+        padding-inline: 1.4rem 3.2rem;
+        font-size: 1.15rem;
+        font-weight: 500;
+        color: var(--jk-text);
+        background: rgb(var(--jk-glass-channel) / 0.6) !important;
+        border: 1px solid var(--jk-border) !important;
+        border-radius: var(--jk-radius-pill) !important;
+        -webkit-backdrop-filter: blur(var(--jk-blur-glass));
+        backdrop-filter: blur(var(--jk-blur-glass));
+        transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+    }
+
+    .searchfields-txtSearch::placeholder {
+        color: var(--jk-text-muted);
+        opacity: 0.7;
+    }
+
+    .searchfields-txtSearch:focus {
+        border-color: rgb(var(--jk-accent-channel) / 0.55) !important;
+        background: rgb(var(--jk-glass-channel) / 0.8) !important;
+        box-shadow: 0 0 0 4px rgb(var(--jk-accent-channel) / 0.08);
+        outline: none;
+    }
+
+    /* Smart search: the icon sits inside the field, at the right. */
+    .input-wrapper {
+        position: relative;
+    }
+
+    .input-wrapper > .searchfields-icon {
+        position: absolute;
+        inset: 0 1.1rem auto auto;
+        height: var(--jk-search-height);
+        display: grid;
+        place-items: center;
+        margin: 0;
+        /* Other sheets centre this icon with a transform. The grid above
+         * centres it already. */
+        transform: none;
+        font-size: 1.4rem;
+        color: var(--jk-text-muted);
+        pointer-events: none;
+    }
+
+    /* The stock icon to the left of the field repeats the one inside it. */
+    .searchFieldsInner:has(.smart-search-wrapper) > .searchfields-icon {
+        display: none;
+    }
+
+    /* Filter buttons: a row of chips of one size. */
+    .smart-search-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+
+    .smart-search-btn {
+        height: var(--jk-chip-height);
+        min-width: 0;
+        margin: 0 !important;
+        padding: 0 1.1rem !important;
+        font-size: 0.9rem;
+        font-weight: 600;
+        line-height: 1;
+        color: var(--jk-text-muted);
+        background: rgb(var(--jk-glass-channel) / 0.5) !important;
+        border: 1px solid var(--jk-border) !important;
+        border-radius: var(--jk-radius-pill) !important;
+        box-shadow: none !important;
+        transform: none !important;
+        transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+    }
+
+    .smart-search-btn:hover:not(.active) {
+        color: var(--jk-text);
+        background: rgb(var(--jk-accent-channel) / 0.12) !important;
+    }
+
+    .smart-search-btn.active {
+        color: var(--jk-on-accent);
+        background: var(--jk-accent) !important;
+        border-color: transparent !important;
+    }
+
+    .smart-search-stats {
+        margin-top: 0.75rem;
+        text-align: center;
+        font-size: 0.85rem;
+        color: var(--jk-text-muted);
+    }
+
+    /* The field uses the full width of the search column. */
+    .searchFieldsInner,
+    .inputContainer,
+    .smart-search-wrapper,
+    .input-wrapper,
+    .searchfields-txtSearch {
+        width: 100%;
+        max-width: none;
+        box-sizing: border-box;
+    }
+
+    .searchFieldsInner {
+        max-width: var(--jk-search-width);
+    }
+
+    /* The request-service icon sits inside the field, left of the search
+     * icon, so it cannot leave the screen on a phone. */
+    .inputContainer:has(.smart-search-wrapper) {
+        position: relative;
+    }
+
+    /* With the request icon in the field, there is no room for the search
+     * icon too. The field does not need it. */
+    .inputContainer:has(#jellyseerr-search-icon) .input-wrapper > .searchfields-icon {
+        display: none;
+    }
+
+    /* The plugin and the base theme move this icon with transforms. One
+     * transform here replaces them: it centres the icon on the field. */
+    #jellyseerr-search-icon {
+        position: absolute;
+        inset: calc(var(--jk-search-height) / 2) auto auto calc(100% - 3rem);
+        width: 1.6rem;
+        height: 1.6rem;
+        margin: 0;
+        transform: translateY(-50%) !important;
+    }
+
+    /* Results: section titles. */
+    .searchResults .sectionTitle,
+    .smart-search-results .sectionTitle {
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: var(--jk-text);
+    }
+}

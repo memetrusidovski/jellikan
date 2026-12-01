@@ -1,0 +1,38 @@
+/* Bridge: connect Jellikan tokens to the variables other code reads.
+ *
+ * Part A feeds the vendored Abyss base, which reads --abyss-* variables.
+ *        Remove a line when no vendored rule uses that variable any more.
+ * Part B feeds Jellyfin 12, which exposes its MUI palette as --jf-* variables.
+ *        This is the stable theme contract of the Modern layout. Prefer a
+ *        variable here to a selector in a module.
+ */
+
+/* Part A: Abyss compatibility. Abyss wants comma-separated channels. */
+:root {
+    --abyss-accent: var(--jk-accent-r), var(--jk-accent-g), var(--jk-accent-b);
+    --abyss-accent-channel: var(--jk-accent-channel);
+    --abyss-glass-tint: var(--jk-glass-r), var(--jk-glass-g), var(--jk-glass-b);
+    --abyss-radius: var(--jk-radius);
+    --abyss-ease: var(--jk-ease);
+    --abyss-ease-snappy: var(--jk-ease-snappy);
+    --abyss-backdrop-blur: var(--jk-blur-backdrop);
+    --abyss-glass-blur: var(--jk-blur-glass);
+}
+
+/* Part B: Jellyfin 12 palette. The [data-theme] selector adds the weight
+ * needed to win against the palette that Jellyfin generates for the active
+ * built-in theme. */
+:root,
+:root[data-theme] {
+    --jf-palette-primary-main: var(--jk-accent);
+    --jf-palette-primary-mainChannel: var(--jk-accent-channel);
+    --jf-palette-primary-contrastText: var(--jk-on-accent);
+    --jf-palette-secondary-main: var(--jk-accent);
+    --jf-palette-secondary-mainChannel: var(--jk-accent-channel);
+    --jf-palette-secondary-contrastText: var(--jk-on-accent);
+    --jf-palette-error-main: var(--jk-danger);
+    --jf-palette-background-default: var(--jk-bg);
+    --jf-palette-AppBar-defaultBg: rgb(var(--jk-glass-channel) / 0.92);
+    --jf-palette-AppBar-transparentBg: rgb(var(--jk-glass-channel) / 0.72);
+    --jf-card-borderRadius: var(--jk-radius);
+}

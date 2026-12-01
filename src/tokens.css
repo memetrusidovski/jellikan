@@ -1,0 +1,54 @@
+/* Jellikan design tokens. This is the public API of the theme: a server owner
+ * changes the look by setting these variables after the import.
+ *
+ * Tier 1: literal values (the grey scale).
+ * Tier 2: semantic tokens (accent, surfaces, text). Modules use these only.
+ */
+
+:root {
+    /* Tier 1: neutral scale, dark to light. */
+    --jk-gray-950: #0a0a0b;
+    --jk-gray-900: #121214;
+    --jk-gray-800: #1c1c1f;
+    --jk-gray-700: #2a2a2a;
+    --jk-gray-500: #6e6e73;
+    --jk-gray-300: #b4b4b9;
+    --jk-gray-50: #f5f5f7;
+
+    /* Tier 2: accent. Jellyfin's MUI variables need the colour as separate
+     * channels, so the accent is three numbers and the rest comes from them. */
+    --jk-accent-r: 245;
+    --jk-accent-g: 245;
+    --jk-accent-b: 247;
+    --jk-accent-channel: var(--jk-accent-r) var(--jk-accent-g) var(--jk-accent-b);
+    --jk-accent: rgb(var(--jk-accent-channel));
+    --jk-on-accent: var(--jk-gray-900);
+
+    /* Surfaces and text. */
+    --jk-bg: var(--jk-gray-950);
+    --jk-surface: var(--jk-gray-800);
+    --jk-glass-r: 42;
+    --jk-glass-g: 42;
+    --jk-glass-b: 42;
+    --jk-glass-channel: var(--jk-glass-r) var(--jk-glass-g) var(--jk-glass-b);
+    --jk-text: var(--jk-gray-50);
+    --jk-text-muted: var(--jk-gray-300);
+    --jk-border: rgb(var(--jk-accent-channel) / 0.14);
+    --jk-danger: #f92672;
+
+    /* Shape. */
+    --jk-radius: 12px;
+    --jk-radius-pill: 999px;
+
+    /* Glass. The lite add-on lowers these for slow devices. */
+    --jk-blur-backdrop: 23px;
+    --jk-blur-glass: 15px;
+
+    /* Motion. */
+    --jk-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --jk-ease-snappy: cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Scrollbar. */
+    --jk-scrollbar-thumb: rgb(var(--jk-accent-channel) / 0.8);
+    --jk-scrollbar-track: transparent;
+}

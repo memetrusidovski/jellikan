@@ -1,0 +1,7 @@
+/* Plugin: Jellyfin Enhanced (https://github.com/n00bcodr/Jellyfin-Enhanced)
+ * Tested with: not yet verified on 12.14.0 — the vendored Abyss rules were
+ * written for 11.3.0. Update this line after each check.
+ *
+ * Base: Abyss add-on (MIT). Jellikan rules for this plugin go below it.
+ */
+@import "../../vendor/abyss/abyss-je.css";

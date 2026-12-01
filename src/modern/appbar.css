@@ -1,0 +1,175 @@
+/* App bar (Modern layout): the library links in the top bar.
+ *
+ * Position comes from the Abyss base (centred in the bar). This module keeps
+ * each link on one line, scales its size with the window, and keeps the bar
+ * in order when a plugin adds a second row to it.
+ */
+
+:root {
+    /* Button size grows with the window, inside fixed limits. */
+    --jk-appbar-link-pad: clamp(0.55rem, 0.2rem + 0.8vw, 1rem);
+    --jk-appbar-link-size: clamp(0.8rem, 0.7rem + 0.3vw, 0.95rem);
+    /* Height of the first row of the bar (MUI dense toolbar). */
+    --jk-appbar-row: 48px;
+    --jk-appbar-inset: 0.75rem;
+    --jk-appbar-search-size: 2.3rem;
+    /* Space kept free at each side of the link group for the icon buttons. */
+    --jk-appbar-side: 9rem;
+}
+
+html[data-theme] header.MuiAppBar-root > .MuiToolbar-root > .MuiStack-root:first-of-type .MuiButton-root {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding-inline: var(--jk-appbar-link-pad);
+    font-size: var(--jk-appbar-link-size);
+}
+
+/* Space between the top edge of the window and the bar. */
+header.MuiAppBar-root {
+    padding-top: var(--jk-appbar-inset);
+}
+
+/* The user button stays at the right of the bar, as in stock Jellyfin. The
+ * Abyss base moves it to the left; this puts it back. The button is found by
+ * its avatar, which works when a plugin adds elements after it. */
+header.MuiAppBar-root > .MuiToolbar-root:has(> .MuiStack-root:first-of-type) > .MuiBox-root:has(.MuiAvatar-root) {
+    order: 0;
+    margin-right: 0;
+}
+
+/* Centre the link group with auto margins. The Abyss base uses a transform
+ * (left: 45% and translateX), but anchor positioning ignores transforms, and
+ * the search button is anchored to this group. */
+header.MuiAppBar-root > .MuiToolbar-root > .MuiStack-root:first-of-type {
+    left: 0;
+    right: 0;
+    width: fit-content;
+    max-width: calc(100% - 2 * var(--jk-appbar-side));
+    margin-inline: auto;
+    transform: none;
+}
+
+/* A second row (see plugins/kefintweaks.css) makes the bar taller. The link
+ * group is centred on the full height by default, which puts it on top of
+ * that row. Pin it to the first row. */
+header.MuiAppBar-root > .MuiToolbar-root:has(> #kefinTweaks-breadcrumbs-wrapper) > .MuiStack-root:first-of-type {
+    top: 0;
+    height: var(--jk-appbar-row);
+    box-sizing: border-box;
+    align-items: center;
+}
+
+/* ── Search: shown inside the link group, after the last link ─────────────
+ *
+ * The search link is in the DOM with the other icon buttons. CSS anchor
+ * positioning draws it at the right end of the link group. The group gets
+ * extra padding to make room. A browser without anchor positioning keeps
+ * the search button with the icon buttons.
+ */
+@supports (anchor-name: --a) {
+    header.MuiAppBar-root > .MuiToolbar-root > .MuiStack-root:first-of-type {
+        anchor-name: --jk-nav;
+        padding-right: calc(4px + var(--jk-appbar-search-size)) !important;
+    }
+
+    header.MuiAppBar-root > .MuiToolbar-root:has(> .MuiStack-root:first-of-type) > .MuiBox-root > a[href="#/search"] {
+        position: absolute !important;
+        position-anchor: --jk-nav;
+        inset: auto;
+        right: calc(anchor(right) + 4px);
+        top: anchor(center);
+        translate: 0 -50%;
+        width: var(--jk-appbar-search-size);
+        height: var(--jk-appbar-search-size);
+        margin: 0;
+        padding: 0 !important;
+        border-radius: var(--jk-radius-pill) !important;
+        /* Jellyfin Enhanced hides header buttons that do not fit. The search
+         * link is no longer in that row, so it always fits. */
+        display: inline-flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto;
+        z-index: 1;
+    }
+}
+
+/* ── Icon tray: the icon buttons fold into one button ─────────────────────
+ *
+ * The buttons left of the user button (plugin buttons, SyncPlay, Cast) fold
+ * into a "more" button and slide out when it is opened.
+ *
+ * Open state:
+ *   - With the optional script (src/js/jellikan.js): a click on the "more"
+ *     button opens and closes the tray. The script sets data-jk-tray on html.
+ *   - Without the script: the tray opens while the pointer is on it, after a
+ *     tap on a touch screen, and while a button in it has keyboard focus.
+ *
+ * The "more" button is the ::after of the tray box. The box is as wide as the
+ * free space in the bar, so the box ignores the pointer and only its buttons
+ * and the "more" button react to it.
+ */
+header.MuiAppBar-root > .MuiToolbar-root:has(> .MuiStack-root:first-of-type) > .MuiBox-root:not(:has(.MuiAvatar-root)) {
+    pointer-events: none;
+
+    &::after {
+        content: "";
+        flex: 0 0 auto;
+        width: 2.5rem;
+        height: 2.5rem;
+        align-self: center;
+        border-radius: var(--jk-radius);
+        pointer-events: auto;
+        cursor: pointer;
+        /* Three dots, drawn with gradients: no icon font is needed. */
+        background:
+            radial-gradient(circle at center, currentColor 0 1.5px, transparent 2.2px) calc(50% - 6px) 50% / 6px 6px no-repeat,
+            radial-gradient(circle at center, currentColor 0 1.5px, transparent 2.2px) 50% 50% / 6px 6px no-repeat,
+            radial-gradient(circle at center, currentColor 0 1.5px, transparent 2.2px) calc(50% + 6px) 50% / 6px 6px no-repeat;
+        opacity: 0.78;
+        transition: opacity 0.2s, background-color 0.2s, rotate 0.35s var(--jk-ease);
+    }
+
+    &::after:hover {
+        opacity: 1;
+        background-color: rgb(var(--jk-accent-channel) / 0.12);
+    }
+
+    /* The buttons in the tray. The search link is not one of them.
+     * Closed: a button is out of the layout, so it takes no space. It stays
+     * in the keyboard order, and focus on it opens the tray. */
+    & > :not(a[href="#/search"]) {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s var(--jk-ease-snappy), translate 0.35s var(--jk-ease);
+    }
+
+    /* The slide is spatial motion. It is off when the user asks for less. */
+    @media (prefers-reduced-motion: no-preference) {
+        & > :not(a[href="#/search"]) {
+            translate: 1rem 0;
+        }
+    }
+}
+
+/* Open, without the script: pointer on the tray, or keyboard focus in it. */
+html:not([data-jk-tray]) header.MuiAppBar-root > .MuiToolbar-root:has(> .MuiStack-root:first-of-type) > .MuiBox-root:not(:has(.MuiAvatar-root)):is(
+    :hover:not(:has(> a[href="#/search"]:hover)),
+    :has(> :not(a[href="#/search"]):focus-visible),
+    :has(> :not(a[href="#/search"]) :focus-visible)
+),
+/* Open, with the script. */
+html[data-jk-tray="open"] header.MuiAppBar-root > .MuiToolbar-root:has(> .MuiStack-root:first-of-type) > .MuiBox-root:not(:has(.MuiAvatar-root)) {
+    &::after {
+        rotate: 90deg;
+        opacity: 1;
+    }
+
+    & > :not(a[href="#/search"]) {
+        position: relative;
+        opacity: 1;
+        translate: 0 0;
+        pointer-events: auto;
+    }
+}
