@@ -69,6 +69,11 @@ header.MuiAppBar-root > .MuiToolbar-root:has(> #kefinTweaks-breadcrumbs-wrapper)
 @supports (anchor-name: --a) {
     header.MuiAppBar-root > .MuiToolbar-root > .MuiStack-root:first-of-type {
         anchor-name: --jk-nav;
+    }
+
+    /* Room for the search button. Not on pages with no search link (the
+     * login page), where the padding would push the logo off centre. */
+    header.MuiAppBar-root > .MuiToolbar-root:has(> .MuiBox-root > a[href="#/search"]) > .MuiStack-root:first-of-type {
         padding-right: calc(4px + var(--jk-appbar-search-size)) !important;
     }
 
@@ -172,4 +177,34 @@ html[data-jk-tray="open"] header.MuiAppBar-root > .MuiToolbar-root:has(> .MuiSta
         translate: 0 0;
         pointer-events: auto;
     }
+}
+
+/* No "more" button when nobody is signed in (the login page): the bar has
+ * no user button then, and the tray has nothing to show. */
+header.MuiAppBar-root > .MuiToolbar-root:not(:has(.MuiAvatar-root)) > .MuiBox-root::after {
+    display: none;
+}
+
+/* ── Legibility over page content ─────────────────────────────────────────
+ * The bar is clear, and the page scrolls under it. A soft dark fade behind
+ * the bar, and a glass surface on the link group, keep the bar readable
+ * over posters and backdrops.
+ */
+header.MuiAppBar-root::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 -1.25rem;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgb(from var(--jk-bg) r g b / 0.82) 0%, rgb(from var(--jk-bg) r g b / 0.5) 55%, transparent 100%);
+}
+
+html[data-theme] header.MuiAppBar-root > .MuiToolbar-root > .MuiStack-root:first-of-type {
+    background-color: rgb(var(--jk-glass-channel) / 0.55);
+    border: 1px solid var(--jk-border);
+}
+
+/* The player has its own top bar treatment. */
+body:has(#videoOsdPage:not(.hide)) header.MuiAppBar-root::before {
+    display: none;
 }

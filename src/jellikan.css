@@ -16,6 +16,7 @@
 /* 3. Jellikan modules. Each one owns one surface. */
 @import "./base.css";
 @import "./modern/appbar.css";
+@import "./modern/home.css";
 @import "./modern/details.css";
 @import "./modern/search.css";
 
